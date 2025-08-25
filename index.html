@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>El Misterio del Guardián Lógico</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      padding: 20px;
+    }
+    .game {
+      margin: 30px auto;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .feedback {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌟 El Misterio del Guardián Lógico 🌟</h1>
+    <p>Resuelve los desafíos con condicionales para avanzar en la misión</p>
+  </header>
+
+  <section class="game">
+    <h2>Nivel 1: La Puerta Roja 🔑</h2>
+    <p>El Guardián te pregunta: "Si la puerta es roja, ¿qué llave usas?"</p>
+    <button onclick="nivel1('roja')">Usar llave roja</button>
+    <button onclick="nivel1('azul')">Usar llave azul</button>
+    <p id="feedback1" class="feedback"></p>
+  </section>
+
+  <section class="game">
+    <h2>Nivel 2: El Puente Encantado 🌉</h2>
+    <p>El Guardián dice: "Si tienes más de 18 años, puedes cruzar. Si no, debes esperar."<br>
+    Ingresa tu edad:</p>
+    <input type="number" id="edad">
+    <button onclick="nivel2()">Comprobar</button>
+    <p id="feedback2" class="feedback"></p>
+  </section>
+
+  <section class="game">
+    <h2>Nivel 3: El Cofre Misterioso 🎁</h2>
+    <p>El Guardián dice: "Si el número es par, el cofre se abre. Si es impar, se queda cerrado."<br>
+    Ingresa un número:</p>
+    <input type="number" id="numero">
+    <button onclick="nivel3()">Probar</button>
+    <p id="feedback3" class="feedback"></p>
+  </section>
+
+  <script>
+    function nivel1(eleccion) {
+      if (eleccion === 'roja') {
+        document.getElementById('feedback1').innerText = "✅ Correcto, avanzas al siguiente nivel.";
+      } else {
+        document.getElementById('feedback1').innerText = "❌ Incorrecto. Intenta de nuevo.";
+      }
+    }
+
+    function nivel2() {
+      const edad = parseInt(document.getElementById('edad').value);
+      if (edad >= 18) {
+        document.getElementById('feedback2').innerText = "✅ Puedes cruzar el puente.";
+      } else {
+        document.getElementById('feedback2').innerText = "❌ No puedes cruzar aún, debes esperar.";
+      }
+    }
+
+    function nivel3() {
+      const numero = parseInt(document.getElementById('numero').value);
+      if (numero % 2 === 0) {
+        document.getElementById('feedback3').innerText = "✅ El cofre se abre, has completado la misión.";
+      } else {
+        document.getElementById('feedback3').innerText = "❌ El cofre sigue cerrado. Intenta otro número.";
+      }
+    }
+  </script>
+</body>
+</html>
